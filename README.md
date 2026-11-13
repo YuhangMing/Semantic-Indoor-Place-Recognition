@@ -2,21 +2,47 @@
 
 Repo will be cleaned up soon.
 
-![Overview](./doc/overview.png)
-
 ## Introduction
 
-This repository contains the implementation of **CGiS-Net** in [PyTorch](https://pytorch.org/).
+This repository contains the official implementation of the series of indoor place recognitino networks--**CGiS-Net**, **AEGIS-Net**, and **AEGIS-Net++**--in [PyTorch](https://pytorch.org/).
  
-CGiS-Net is an indoor place recognitino network presented in our IROS 2022 paper ([arXiv](https://arxiv.org/abs/2202.02070)). If you find our work useful in your research, please consider citing:
+The initial works CGiS-Net ([arXiv](https://arxiv.org/abs/2202.02070)) is presented in IROS 2022, proposing the overall framework and deriving the dataset. Then, AEGIS-Net ([arXiv](https://arxiv.org/abs/2312.09538)), presented in ICASSP 2024, introduced attention guidance to improve feature aggregation, and the final journal extension AEGIS-Net++ ([preprint](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5208199)), accepted to EITEE, further incorporated rotation invariance. If you find our work useful in your research, please consider citing:
 
 ```
-@inproceedings{ming2022CGiSNet,
-    author = {Ming, Yuhang and Yang, Xingrui and Zhang, Guofeng and Calway, Andrew},
-    title = {CGiS-Net: Aggregating Colour, Geometry and Implicit Semantic Features for Indoor Place Recognition}
-    booktitle = {IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)},
-    Year = {2022}
-}
+@INPROCEEDINGS{ming2022iros-cigs,
+  author={Ming, Yuhang and Yang, Xingrui and Zhang, Guofeng and Calway, Andrew},
+  booktitle={2022 IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)}, 
+  title={CGiS-Net: Aggregating Colour, Geometry and Implicit Semantic Features for Indoor Place Recognition}, 
+  year={2022},
+  volume={},
+  number={},
+  pages={6991-6997},
+  keywords={Geometry;Point cloud compression;Deep learning;Training;Codes;Image color analysis;Semantic segmentation},
+  doi={10.1109/IROS47612.2022.9981113}}
+```
+```
+@INPROCEEDINGS{ming2024icassp-aegis,
+  author={Ming, Yuhang and Ma, Jian and Yang, Xingrui and Dai, Weichen and Peng, Yong and Kong, Wanzeng},
+  booktitle={ICASSP 2024 - 2024 IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP)}, 
+  title={AEGIS-Net: Attention-Guided Multi-Level Feature Aggregation for Indoor Place Recognition}, 
+  year={2024},
+  volume={},
+  number={},
+  pages={4030-4034},
+  keywords={Geometry;Point cloud compression;Learning systems;Semantic segmentation;Semantics;Speech recognition;Color;place recognition;point cloud;point features;self-attention},
+  doi={10.1109/ICASSP48485.2024.10447578}}
+```
+```
+@INPROCEEDINGS{ming2026eitee-aegispp,
+  author={Ming, Yuhang and Xu, Minyang and Huai, Jianzhu and Yang, Xingrui and Peng, Yong and Kong, Wanzeng},
+  booktitle={ENGINEERING Information Technology & Electronic Engineering}, 
+  title={AEGIS-Net++: AEGIS-Net++: Rotation-Invariant Multi-Level Feature Aggregation with Attention Guidance for Indoor Place Recognition}, 
+  year={2026},
+  volume={},
+  number={},
+  pages={},
+  keywords={Place recognition; Point feature; Rotation invariance; Feature aggregation},
+  doi={https://doi.org/10.1631/ENG.ITEE.2026.0245}}
 ```
 
 ## Installation
@@ -104,9 +130,12 @@ Our CGiS-Net is compared to a traditional baseline using SIFT+BoW, and 4 deep le
 | PointNetVLAD  | 5.31  | 7.50  | 9.99  |
 | MinkLoc3D  | 3.32  | 5.81  | 8.27  |
 | Indoor DH3D  | 16.10  | 21.92  | 25.30  |
+| PoCo | 64.63  | 75.02  | 80.09  |
+| BoQ | 55.65  | 71.62  | 76.77  |
+| SALAD | 47.82  | 65.01  | 70.28  |
 | CGiS-Net (Ours)  | 61.12  | 70.23  | 75.06  |
-
-![Results](./doc/results.png)
+| AEGIS-Net (Ours) | 65.09  | 74.26  | 79.06  |
+| AEGIS-Net++ (Ours) | 67.02  | 76.24  | 79.80  |
 
 
 ## Acknowledgment
@@ -118,8 +147,9 @@ In this project, we use parts of the official implementations of following works
 * <a href="https://github.com/cattaneod/PointNetVlad-Pytorch">PointNetVLAD-Pytorch</a> (NetVLAD Layer)
 
 ## Future Work
+- [x] Explore attention module for better feature selection before constructing global descriptors.
+
 - [ ] Test on NAVER Indoor Localisation Dataset [Link](https://europe.naverlabs.com/blog/first-of-a-kind-large-scale-localization-datasets-in-crowded-indoor-spaces/).
 
 - [ ] Test on other outdoor datasets (Oxford RobotCar Dataset etc.).
 
-- [ ] Explore attention module for better feature selection before constructing global descriptors.
